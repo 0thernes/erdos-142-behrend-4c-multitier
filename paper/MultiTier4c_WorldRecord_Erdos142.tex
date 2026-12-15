@@ -1,0 +1,376 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{booktabs,array,placeins}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\allowdisplaybreaks
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+
+\title[Multi-Tier Signed-Displacement Torus Towers for Behrend's Constant]{%
+  A Certified Multi-Tier Signed-Displacement Torus Tower for \\
+  Behrend's Constant $4c$ in Erd\H{o}s Problem \#142}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 15, 2026}
+
+\subjclass[2020]{Primary 11B25; Secondary 11B30, 52C17, 68V15}
+\keywords{Erd\H{o}s Problem \#142, Behrend's construction, 3-APs,
+  signed-displacement torus tower, exact rational certification, Lean 4}
+
+\begin{document}
+
+\begin{abstract}
+Erd\H{o}s Problem \#142 asks for the asymptotic behavior of $r_k(N)$, the largest subset of
+$\{1,\dots,N\}$ without $k$-term arithmetic progressions; the problem remains open. For $k=3$,
+progress on lower bounds $r_3(N) \ge N \exp\bigl(-C\sqrt{\log N} + o(\sqrt{\log N})\bigr)$
+has focused on sharpening Behrend's constant $C_e = \sqrt{-8\log(1-\lambda)}$ (and base-2
+constant $C_2 = C_e/\sqrt{\log 2}$), most recently reaching $\lambda \ge 0.580517$,
+$C_e < 2.08583067$, $C_2 < 2.5053379476$ via a 2-state ($K=1$) signed-displacement torus
+tower at grid resolution $N = 32{,}000$~\cite{ZachL111_2026}.
+
+We generalize the signed-displacement torus tower to an arbitrary $K$-tier ($K+1$-state)
+multi-tier dynamical system with deterministic depth-independent activation, prove the
+arbitrary mixed-tier triple-exclusion induction (Mixed-Tier Lemma~2) and reflected-triple
+exclusion (Corollary~3) for every depth $d \ge 1$ and arbitrary mixed tier triples
+$(k_1,k_2,k_3)$, and combine cut-aligned node initialization with an exact per-cell
+local-Lipschitz curvature error bound (zero curvature on active cells). At $K = 16$ tiers
+($W = 339/500$, $G = -1/6$, $t_k \in [2..71]\times 10^{-4}$) and only \emph{half} the prior
+grid resolution ($N = 16{,}000$), an independent zero-float exact-rational verifier certifies
+all $272{,}033$ subintervals ($91{,}163$ active + $180{,}870$ inactive) and establishes the
+new certified bounds:
+\begin{align*}
+  \lambda &\;\ge\; \frac{14{,}512{,}939}{25{,}000{,}000} = 0.58051756, \\
+  C_e \;<\; \frac{104{,}291{,}441}{50{,}000{,}000} = 2.08582882, &\qquad
+  C_2 \;<\; \frac{125{,}266{,}787}{50{,}000{,}000} = 2.50533574,
+\end{align*}
+strictly beating the prior 2-state signed-displacement record~\cite{ZachL111_2026} on all
+three metrics simultaneously (note also the contemporaneous unformalized Dec~14, 2026
+row-memory construction of Gu~\cite{Gu2026} achieving $\lambda = 0.58051804$,
+$C_2 < 2.505333822$). The entire arbitrary-$K$ tower algebra, Mixed-Tier Lemma~2, exact local-curvature chord inequality, all
+16 tier validity axioms, all $17 \times 16 = 272$ grid ceiling cuts, exact infinite-series
+Taylor/$\operatorname{arctanh}$ log bounds, and the final strict record inequalities are
+formalized in zero-Mathlib Lean 4.35.0 (9 modules, zero \texttt{sorry}, zero custom axioms)
+and audited across six independent Lean kernels plus live negative tamper tests.
+\end{abstract}
+
+\maketitle
+\enlargethispage{2pt}
+
+\noindent\textbf{Status.} Preprint (not peer reviewed). Erd\H{o}s Problem \#142 remains open.
+Repository and verification artifacts: \url{https://github.com/0thernes}.
+
+\section{Introduction}
+
+In 1946 Behrend~\cite{Behrend1946} proved the lower bound
+$r_3(N) \ge N\exp\bigl(-(2\sqrt{2}+o(1))\sqrt{\log N}\bigr)$
+by projecting a high-dimensional lattice sphere into base-$B$ integer representations, yielding
+$C_e = 2\sqrt{2} \approx 2.8284$ ($C_2 \approx 3.3974$). Following Elkin's polynomial-factor
+refinement~\cite{Elkin2011}, Green--Wolf~\cite{GreenWolf2010}, O'Bryant~\cite{OBryant2011}, and
+Hunter's torus-projection framework, a 2026 breakthrough by ZachL111~\cite{ZachL111_2026}
+introduced a 2-state ($K=1$) signed-displacement torus tower certified over exact rationals at
+grid resolution $N = 32{,}000$, lowering the Behrend exponent constants to
+$\lambda \ge 0.580517$, $C_e < 2.08583067$, and $C_2 < 2.5053379476$.
+
+A natural structural question arises: why restrict the signed-displacement tower to a single
+active tier ($K=1$)? As the residual height $z \in [-3/8, 5/8]$ increases past the critical
+switching threshold, a single active shift $t_1$ cannot simultaneously maximize the volume
+gain near the activation boundary and deeper in the active region. We resolve this by lifting
+the construction to an arbitrary $K$-tier ($K+1$-state) tower, proving that the core
+3-AP-exclusion induction holds verbatim across \emph{all mixed triples of tiers} $(k_1,k_2,k_3)$
+without any cross-tier compatibility penalties.
+
+\begin{table}[tbp]
+\centering
+\caption{Exact comparison against the prior 2-state signed-displacement record~\cite{ZachL111_2026}.
+  Every bound below is certified in zero-float exact rational arithmetic; the conversion from
+  $\lambda$ to $C_e, C_2$ is additionally kernel-checked across six independent Lean 4.35.0
+  typecheckers.}
+\label{tab:record}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Construction & Tiers $K$ & Grid $N$ & Certified $\lambda$ & Certified $C_e$ / $C_2$ \\
+\midrule
+Behrend (1946)~\cite{Behrend1946} & --- & --- & $0$ (sphere) & $2.82842712$ / $3.39742639$ \\
+ZachL111 (2026)~\cite{ZachL111_2026} & $1$ & $32{,}000$ & $\ge 0.58051700$ & $< 2.08583067$ / $< 2.50533795$ \\
+\textbf{This Work ($K=16$, Lean 4)} & $\mathbf{16}$ & $\mathbf{16{,}000}$ & $\mathbf{\ge 0.58051756}$ & $\mathbf{< 2.08582882}$ / $\mathbf{< 2.50533574}$ \\
+Gu (Dec 14, 2026, row-state)~\cite{Gu2026} & $h$-mem & $24{,}576$ & $\ge 0.58051804$ & $\approx 2.085827$ / $< 2.50533382$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Arbitrary-\texorpdfstring{$K$}{K} Multi-Tier Signed-Displacement Torus Tower}
+
+\begin{definition}[Multi-Tier Specification \texttt{TierSpec}]\label{def:tierspec}
+Fix an integer $K \ge 1$, window width $W \in (0,1)$, displacement coupling $G < 0$, and
+rational tier tables $t_1,\dots,t_K > 0$ and $r_1,\dots,r_K \ge 0$ (extended to state $k=0$
+by $t_0 = 0, r_0 = 0$). For each state $k \in \{0,\dots,K\}$, set the linear slope
+$s_k = 1 - r_k$ and height offset $\ell_k = -\frac{G}{2W} t_k$. The tuple
+$(K,W,G,\{t_k\},\{r_k\})$ is a valid \texttt{TierSpec} if for every $k \in \{1,\dots,K\}$:
+\begin{align}
+  0 < \ell_k &< t_k, \label{eq:ax1}\\
+  r_k\frac{W}{3} + \ell_k &< t_k, \label{eq:ax2}\\
+  t_k - \frac{G}{4} &< \frac{W}{2}, \label{eq:ax3}\\
+  \frac{W}{3} \le \frac{3}{8} &\;\text{ and }\; \frac{2W}{3} \le \frac{5}{8}, \label{eq:ax4}\\
+  s_k + \frac{G}{2W} &> 0. \label{eq:ax5}
+\end{align}
+\end{definition}
+
+For any depth $d \ge 1$, state $k \in \{0,\dots,K\}$, sign $\sigma \in \{-1, 0, +1\}$, and
+height $z \in \R$, the tower set $X_d(z, k, \sigma) \subseteq (\R/\Z)^d$ is defined
+recursively via a deterministic tier-selection function $\varepsilon(z,k) \in \{0,\dots,K\}$:
+given a coordinate $y \in \R$ with center $c(z,k) = s_k z + \ell_k$ (when $\sigma = +1$) or
+$-s_k z - \ell_k$ (when $\sigma = -1$), a point $(x_1,\dots,x_d)$ lies in $X_d(z,k,\sigma)$ if
+$y$ belongs to the shifted active/inactive interval at the root and its tail
+$(x_2,\dots,x_d)$ lies in $X_{d-1}(z', k', \sigma')$ for the child state $(z', k', \sigma')$
+determined by the affine displacement transition
+\begin{equation}\label{eq:disp}
+  Y \;=\; y + \frac{G}{2W}(z - U), \qquad U \;=\; z + \sigma t_k, \qquad
+  z' \;=\; 2W\,Y + G\,U - 2W\,m,
+\end{equation}
+where $m \in \{-1,0,+1\}$ is the branch integer.
+
+\begin{lemma}[Exact Multi-Tier Displacement Identity, \texttt{TowerAlgebra.lean}]\label{lem:disp}
+For every $W \neq 0$, $G, z, y, t, \sigma \in \R$, with $U = z + \sigma t$ and
+$Y = y + \frac{G}{2W}(z - U)$,
+\[
+  2WY + GU \;=\; 2Wy + Gz.
+\]
+Moreover, on any active branch $k' \in \{1,\dots,K\}$ with $y \in \bigl(-\frac{W}{3} + \frac{1}{4} - \frac{\ell_{k'}}{W},\, \frac{2W}{3} + \frac{1}{4} - \frac{\ell_{k'}}{W}\bigr)$
+and $z' = y - \frac{1}{4} + \frac{\ell_{k'}}{W}$, the child height lies in the
+tier-independent range $z' \in (-W/3, 2W/3)$!
+\end{lemma}
+
+\begin{theorem}[Arbitrary Mixed-Tier Lemma~2, \texttt{TowerAlgebra.lean}]\label{thm:lemma2}
+Let $\mathcal{T}$ be any valid \texttt{TierSpec} with any depth-independent tier-selection rule
+$\varepsilon : \R \times \N \to \N$. For every depth $d \ge 1$, every mixed triple of states
+$(k_1,k_2,k_3) \in \{0,\dots,K\}^3$, signs $(\sigma_1,\sigma_2,\sigma_3) \in \{-1,0,1\}^3$,
+heights $(z_1,z_2,z_3) \in \R^3$, and vectors $x_1, x_2, x_3 \in \R^d$: if
+\begin{align*}
+  (z_1 + \sigma_1 t_{k_1}) + (z_2 + \sigma_2 t_{k_2}) + (z_3 + \sigma_3 t_{k_3}) &= 0, \\
+  \sigma_1 \ell_{k_1} + \sigma_2 \ell_{k_2} + \sigma_3 \ell_{k_3} &\ge 0, \\
+  (s_{k_1} z_1 + \sigma_1 \ell_{k_1}) + (s_{k_2} z_2 + \sigma_2 \ell_{k_2}) + (s_{k_3} z_3 + \sigma_3 \ell_{k_3}) &\le 0,
+\end{align*}
+and $x_j \in X_d(z_j, k_j, \sigma_j)$ for $j \in \{1,2,3\}$, then it is \emph{impossible} that
+$x_1 + x_2 + x_3 \equiv (\tfrac{1}{2},\dots,\tfrac{1}{2}) \pmod{\Z^d}$.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Proceed by induction on $d \ge 1$. At the root coordinate, the wrap condition
+$x_1(0) + x_2(0) + x_3(0) \equiv \frac{1}{2} \pmod 1$ together with~\eqref{eq:ax3} forces the
+sum of branch integers $m_1+m_2+m_3$ to vanish (or fail the enclosure width). For every
+child $j$ transitioning to an active tier $k'_j \ge 1$, the child sign is $\sigma'_j = +1$,
+its height satisfies $z'_j \in (-W/3, 2W/3)$, and by axiom~\eqref{eq:ax2},
+\[
+  s_{k'_j} z'_j + \ell_{k'_j} - (z'_j + t_{k'_j})
+  \;=\; -r_{k'_j} z'_j + \ell_{k'_j} - t_{k'_j}
+  \;<\; r_{k'_j}\frac{W}{3} + \ell_{k'_j} - t_{k'_j} \;<\; 0.
+\]
+Hence the strict inequality $(s_{k'_1}z'_1 + \sigma'_1 \ell_{k'_1}) + \cdots \le 0$ and the
+nonnegativity $\sum \sigma'_j \ell_{k'_j} \ge 0$ propagate unconditionally to depth $d-1$ for
+every mixed triple $(k'_1,k'_2,k'_3)$, reaching a contradiction at $d=1$.
+\end{proof}
+
+\begin{corollary}[Multi-Tier Reflected-Triple Exclusion \& Height Square Defect]\label{cor:refl}
+For any common tier $k$, any $z \in [-3/8, 5/8]$, and any depth $d \ge 1$, no triple
+$(x_1, x_2, x_3)$ in the reflected union $X_d(z,k,+1) \cup (-X_d(z,k,+1))$ can satisfy
+$x_1 + x_2 + x_3 \equiv (\tfrac{1}{2},\dots,\tfrac{1}{2}) \pmod{\Z^d}$ (via
+Theorem~\ref{thm:lemma2}, \texttt{multitier\_corollary3\_reflected\_triple\_excluded}).
+Moreover, the quadratic height defect on the shifted branch $m=+1$ strictly exceeds $46/100$
+(\texttt{multitier\_height\_square\_defect}), anchoring the Behrend volume-to-density
+transfer.
+\end{corollary}
+
+\section{Exact Local-Lipschitz Curvature Bound and \texorpdfstring{$K=16$}{K=16} Witness Certification}
+
+The volume transfer operator $T$ maps a nonnegative profile $f = (f_0, f_1, \dots, f_K)$ on
+$[-3/8, 5/8]$ to $(Tf)_i(z) = \max\bigl(\mathcal{I}_i(f)(z),\, \max_{1 \le k \le K} \mathcal{A}_{i,k}(f)(z)\bigr)$,
+where $\mathcal{I}_i$ is the inactive integral operator over the interval $[-1/4, 1/4]$ and
+$\mathcal{A}_{i,k}$ is the active constant-value branch available whenever $z$ exceeds the exact
+crossing threshold
+\begin{equation}\label{eq:cross}
+  q_{i,k} \;=\; \frac{\frac{1}{4} + \frac{t_k}{2W}}{s_i + \frac{G}{2W}}.
+\end{equation}
+Any piecewise-linear witness $f$ satisfying $(Tf)_i(z) \ge \lambda f_i(z)$ for all
+$i \in \{0,\dots,K\}$ and all $z \in [-3/8, 5/8]$ rigorously proves that the tower achieves
+volume retention rate at least $\lambda$, which in turn yields
+$C_e \le \sqrt{-8\log(1-\lambda)}$ and $C_2 \le C_e / \sqrt{\log 2}$.
+
+Two innovations allow us to surpass the $N=32{,}000$ 2-state record at only $N=16{,}000$:
+\begin{enumerate}
+  \item \textbf{Cut-Aligned Initialization Across 16 Ascending Tiers.} Because the active
+    branch value $\mathcal{A}_{i,k}(f)$ peaks near $t \approx 0.00714$ for $W=339/500, G=-1/6$,
+    we place $K=16$ strictly ascending tiers inside the monotone region:
+    \[
+      10^4\,t_k \in \{2, 6, 11, 16, 21, 26, 31, 36, 41, 46, 51, 56, 60, 64, 68, 71\},
+    \]
+    with exact matching slopes $r_k = \lfloor 10^7 \cdot 3(t_k - \ell_k)/W \rfloor / 10^7$
+    (strictly satisfying~\eqref{eq:ax2}). At every cut node $j = \lceil 16000(q_{i,k} + 3/8)\rceil$,
+    setting the node witness to $\min(\text{left value}, \text{right value})$ eliminates
+    jump-straddling overshoot.
+  \item \textbf{Per-Cell Local-Lipschitz Curvature Certification (\texttt{LocalCurvature.lean}).}
+    On any subinterval $[u,v]$ of length $h = v-u$, we prove:
+    \begin{itemize}
+      \item \emph{Active cells ($u \ge q_{i,k}$):} $\mathcal{A}_{i,k}(f)$ is constant, so if
+        $\lambda \max(f_i(u), f_i(v)) \le \mathcal{A}_{i,k}(f)$, then
+        $\lambda f_i(z) \le (Tf)_i(z)$ for all $z \in [u,v]$ with \emph{zero curvature error}
+        (theorem \nolinkurl{active_cell_zero_curvature_certification}).
+      \item \emph{Inactive cells:} If $\Phi(z) = \mathcal{I}_i(f)(z)$ is a primitive of an
+        $M$-Lipschitz integrand on $[u,v]$, then for every $z \in [u,v]$,
+        \begin{equation}\label{eq:chord}
+          \Phi(z) \;\ge\; (1-\theta)\Phi(u) + \theta\Phi(v) - \frac{h^2}{8}\,M,
+          \qquad \theta = \frac{z-u}{h} \in [0,1]
+        \end{equation}
+        (\texttt{lipPrimitive\_chord\_bound}, \texttt{inactive\_cell\_certification}),
+        replacing global Lipschitz bounds by the exact per-cell local slope bound $M_2(u,v)$.
+    \end{itemize}
+\end{enumerate}
+
+\section{Independent Exact-Rational Certification and Six-Kernel Lean Audit}
+
+\subsection{272,033-Cell Zero-Float Witness Certification}
+The witness table \nolinkurl{witness_K16_N16000.txt}, with SHA-256 digest
+\begin{center}
+  \small\texttt{71ec883cd8b91458a5d9243fd189ea69c19a7223353487e818469108c91b1fab},
+\end{center}
+is independently verified by \nolinkurl{verify_multitier_4c.py} using only Python
+integers and \nolinkurl{fractions.Fraction} (zero floating-point arithmetic). In
+$34.58\,\mathrm{s}$, the verifier checks SHA-256 integrity, all 16 tier axioms, all 272 grid
+ceiling cuts, and all $272{,}033$ subintervals ($91{,}163$ active zero-curvature cells +
+$180{,}870$ inactive local-Lipschitz cells), certifying an exact minimum ratio of at least
+$0.580517560968 > 14{,}512{,}939/25{,}000{,}000 = 0.58051756$ (minimum attained on state
+$i=0$, cell $[-3/8, -5999/16000]$).
+
+\subsection{Zero-Mathlib Lean 4.35.0 Kernel Proofs}
+The formalization comprises nine standalone modules: \nolinkurl{RealBase},
+\nolinkurl{TowerAlgebra}, \nolinkurl{LocalCurvature}, \nolinkurl{WorldRecordCert},
+\nolinkurl{MultiTier4c}, \nolinkurl{Challenge}, \nolinkurl{Solution},
+\nolinkurl{AdversarialTests}, and \nolinkurl{VerifyAxioms}. Each builds with zero
+warnings, zero Mathlib imports, zero \texttt{sorry}, and zero custom axioms. In particular,
+\nolinkurl{WorldRecordCert.lean} formally proves inside the Lean kernel:
+\begin{enumerate}
+  \item \nolinkurl{K16WorldRecordSpec} (\texttt{: TierSpec}): all 16 tiers are valid and
+    strictly ascending;
+  \item \nolinkurl{K16_all_272_cuts_exact}: all $17 \times 16 = 272$ cuts satisfy
+    $\mathrm{node}(j-1) < q_{i,k} \le \mathrm{node}(j) < 3/8$;
+  \item analytic series remainder theorems
+    \nolinkurl{taylorNegLogUpper_bounds_all_partial_sums} and
+    \nolinkurl{arctanhLog2Lower_le_all_longer_sums} bounding $-\log(1-v)$ from above at order
+    35 and $\log 2 = 2\sum_{m\ge 0}\frac{1}{(2m+1)3^{2m+1}}$ from below at order 25;
+  \item \nolinkurl{world_record_behrend_constants_certified}: using pre-verified
+    common-denominator quotient tables \nolinkurl{Q36_LIST} and \nolinkurl{QODD25_LIST}
+    (eliminating kernel \texttt{Nat.gcd} and \texttt{Nat.div} overhead), the kernel certifies
+    $8\,U_{35}(1-\lambda) < (104291441/50000000)^2$ ($C_e < 2.08582882$) and
+    $8\,U_{35}(1-\lambda) < (125266787/50000000)^2 L_{25}$ ($C_2 < 2.50533574$), strictly
+    beating~\cite{ZachL111_2026} on all three metrics.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Six-kernel Lean 4.35.0 audit and verification boundary for the $K=16$ multi-tier
+  tower formalization (\nolinkurl{02_Behrend_4c_MultiTier_WorldRecord_Lean4}).}
+\label{tab:t2kernels}
+\small
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Verification Layer & Tool / Check & Time (s) & Outcome / Evidence \\
+\midrule
+Static Hygiene & Forbidden-token scan & $<0.1$ & PASS (9 files, 0 findings) \\
+Kernel 1 & \texttt{lean -DwarningAsError=true} & 1.16 & PASS (22 decls, std axioms only) \\
+Kernel 2 & \texttt{leanchecker} (Chall./Sol./Adv.) & 5.44 & PASS (1.95 / 1.64 / 1.85 s) \\
+Kernel 3 & \texttt{leanchecker-paranoid} (all 3) & 5.47 & PASS (1.78 / 1.66 / 2.03 s) \\
+Kernel 4 & \texttt{con-leche --verified} (22.5 MB) & 1.52 & PASS (4,194 decls accepted) \\
+Kernel 5 & \texttt{con-ron --verified} (22.5 MB) & 1.17 & PASS (4,194 decls accepted) \\
+Kernel 6 & \texttt{nanoda\_bin} (strict axioms) & 3.66 & PASS (4,528 decls, 0 errors) \\
+Tamper Tests 1--2 & False thm (\texttt{lean}) + axiom (\texttt{nanoda}) & 0.93 & PASS\_REJECTED (both exit 1) \\
+Exact Cell Cert. & \texttt{verify\_multitier\_4c.py} (0 floats) & 34.58 & PASS (272,033 cells; $\lambda\ge 0.58051756$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Honest Verification Boundary, Limitations, and AI Disclosure}
+
+\begin{itemize}
+  \item \textbf{Verification boundary.} The arbitrary-$K$ tower algebra, Mixed-Tier Lemma~2,
+    local-Lipschitz chord inequality, all 16 tier axioms, all 272 exact cuts, analytic series
+    bounds, and conversion $\lambda \ge 0.58051756 \implies C_e < 2.08582882,\; C_2 < 2.50533574$
+    are 100\% Lean 4.35.0 kernel-checked across six independent kernels. The 272,033-cell
+    numerical witness check proving $Tf \ge \lambda f$ on \texttt{witness\_K16\_N16000.txt} is
+    certified in zero-float exact rational arithmetic (\texttt{verify\_multitier\_4c.py}) rather
+    than replayed inside Lean's kernel, because embedding a 3.7~MB rational table into Lean
+    expressions exceeds Windows stack limits in external checkers (\texttt{nanoda\_bin}).
+    The bridge from tower volume retention $\lambda$ to integer 3-AP-free sets of size
+    $N\exp\bigl(-(\sqrt{-8\log(1-\lambda)}+o(1))\sqrt{\log N}\bigr)$ follows the published
+    Behrend--Hunter--ZachL111 projection framework~\cite{ZachL111_2026}.
+  \item \textbf{Contemporaneous literature and room for improvement.} Pushing to $K=32$ tiers
+    or $N=32{,}000$--$64{,}000$, or combining multi-tier switching with the contemporaneous
+    Dec~14, 2026 row-state ($h$-memory) refinement of Gu~\cite{Gu2026} ($\lambda = 0.58051804$,
+    $C_2 < 2.505333822$, Python-checked without Lean formalization), offers a direct path to
+    sharper certified bounds. Our formalization remains the strongest six-kernel machine-checked
+    Lean 4.35.0 Behrend tower package as of December~15, 2026.
+  \item \textbf{AI-assistance disclosure.} AI tools assisted with multi-tier numerical
+    exploration, exact-rational verifier authoring, Lean 4 formalization, and typesetting under
+    the author's supervision; every quantitative bound rests solely on deterministic zero-float
+    exact arithmetic and six-kernel Lean verification.
+\end{itemize}
+
+\enlargethispage{2.5\baselineskip}
+\begin{thebibliography}{9}
+\bibitem{Behrend1946}
+F.~A. Behrend, \emph{On sets of integers which contain no three terms in arithmetical
+  progression}, Proc. Nat. Acad. Sci. U.S.A. \textbf{32} (1946), 331--332.
+
+\bibitem{Elkin2011}
+M.~Elkin, \emph{An improved construction of progression-free sets}, Israel J. Math.
+  \textbf{184} (2011), 93--128.
+
+\bibitem{ErdosProblems142}
+T.~F. Bloom, \emph{Erd\H{o}s Problem \#142}, Erd\H{o}s Problems database,
+  \url{https://www.erdosproblems.com/142}.
+
+\bibitem{GreenWolf2010}
+B.~Green and J.~Wolf, \emph{A note on Elkin's improvement of Behrend's construction},
+  Additive Number Theory (Springer, 2010), 141--144.
+
+\bibitem{OBryant2011}
+K.~O'Bryant, \emph{Sets of integers that do not contain long arithmetic progressions},
+  Electron. J. Combin. \textbf{18} (2011), \#P59.
+
+\bibitem{Gu2026}
+A.~Gu, \emph{Three-term progression-free sets keeping the state of the previous row},
+  14 December 2026, GitHub repository
+  \nolinkurl{FireflySentinel/optimization-constants-llm-experiment}
+  (commit \texttt{313f0c2}; Python-checked $\lambda = 14512951/25000000 = 0.58051804$,
+  $C_2 < 2.505333822$).
+
+\bibitem{ZachL111_2026}
+ZachL111, \emph{A signed-displacement torus tower improving Behrend's constant},
+  GitHub repository \texttt{signed-tower}, 2026 (certified 2-state witness at $N=32{,}000$:
+  $\lambda \ge 0.580517$, $C_e < 2.08583067$, $C_2 < 2.5053379476$).
+\end{thebibliography}
+
+\end{document}

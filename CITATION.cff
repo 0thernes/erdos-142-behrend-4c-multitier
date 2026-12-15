@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this formalization, verifier, or preprint, please cite it using these metadata."
+title: "A Certified Multi-Tier Signed-Displacement Torus Tower for Behrend's Constant 4c in Erdos Problem #142"
+abstract: "K=16 multi-tier signed-displacement torus tower certifying lambda >= 0.58051756, C_e < 2.08582882, C_2 < 2.50533574 at N=16,000 via 272,033-cell zero-float exact rational verification and six-kernel zero-Mathlib Lean 4.35.0 proofs."
+type: software
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+    email: "0_0@0thernes.art"
+version: "1.0.0"
+date-released: "2026-12-15"
+license:
+  - "Apache-2.0"
+  - "CC-BY-4.0"
+repository-code: "https://github.com/0thernes/erdos-142-behrend-4c-multitier"
+keywords:
+  - "Erdos Problem 142"
+  - "Behrend constant"
+  - "4c"
+  - "signed-displacement torus tower"
+  - "Lean 4"
+  - "exact rational verification"

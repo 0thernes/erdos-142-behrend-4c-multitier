@@ -1,0 +1,20 @@
+# A Certified Multi-Tier Signed-Displacement Torus Tower for Behrend's Constant 4c in Erdos Problem #142
+
+> K=16 multi-tier signed-displacement torus tower certifying lambda >= 0.58051756, C_e < 2.08582882, C_2 < 2.50533574 at N=16,000 via 272,033-cell zero-float exact rational verification and six-kernel zero-Mathlib Lean 4.35.0 proofs.
+
+- Repository: https://github.com/0thernes/erdos-142-behrend-4c-multitier
+- Author: Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648, Independent Researcher, Spokane, Washington, USA)
+- Status: Preprint / formal artifact (not peer reviewed). Erdos Problem #142 remains OPEN.
+- Toolchain: leanprover/lean4:v4.35.0 (zero Mathlib)
+- Verification: 6/6 independent Lean kernels + 2/2 live negative tamper tests + zero-float Python verifier (`verify_multitier_4c.py`)
+
+## Key Files
+- `README.md`: Overview and quickstart
+- `CLAIMS.md`: Structured claim-to-evidence ledger
+- `LIMITATIONS.md`: Verification boundaries and AI-assistance disclosure
+- `REPLICATION.md`: Exact reproduction commands
+- `formalization.yaml`: Palomar v0.4 formalization manifest
+- `Challenge.lean`, `Solution.lean`, `AdversarialTests.lean`, `VerifyAxioms.lean`: Lean 4 verification harness
+- `six_kernel_receipt.json`: Six-kernel audit receipt
+- `paper/MultiTier4c_WorldRecord_Erdos142.pdf`: Compiled AMS-LaTeX preprint
+- `CHECKSUMS.sha256`: SHA-256 integrity manifest

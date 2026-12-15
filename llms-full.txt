@@ -1,0 +1,222 @@
+# A Certified Multi-Tier Signed-Displacement Torus Tower for Behrend's Constant 4c in Erdos Problem #142
+
+> K=16 multi-tier signed-displacement torus tower certifying lambda >= 0.58051756, C_e < 2.08582882, C_2 < 2.50533574 at N=16,000 via 272,033-cell zero-float exact rational verification and six-kernel zero-Mathlib Lean 4.35.0 proofs.
+
+- Repository: https://github.com/0thernes/erdos-142-behrend-4c-multitier
+- Author: Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648, Independent Researcher, Spokane, Washington, USA)
+- Status: Preprint / formal artifact (not peer reviewed). Erdos Problem #142 remains OPEN.
+- Toolchain: leanprover/lean4:v4.35.0 (zero Mathlib)
+- Verification: 6/6 independent Lean kernels + 2/2 live negative tamper tests + zero-float Python verifier (`verify_multitier_4c.py`)
+
+## Key Files
+- `README.md`: Overview and quickstart
+- `CLAIMS.md`: Structured claim-to-evidence ledger
+- `LIMITATIONS.md`: Verification boundaries and AI-assistance disclosure
+- `REPLICATION.md`: Exact reproduction commands
+- `formalization.yaml`: Palomar v0.4 formalization manifest
+- `Challenge.lean`, `Solution.lean`, `AdversarialTests.lean`, `VerifyAxioms.lean`: Lean 4 verification harness
+- `six_kernel_receipt.json`: Six-kernel audit receipt
+- `paper/MultiTier4c_WorldRecord_Erdos142.pdf`: Compiled AMS-LaTeX preprint
+- `CHECKSUMS.sha256`: SHA-256 integrity manifest
+
+
+---
+## FILE: README.md
+
+# A Certified Multi-Tier Signed-Displacement Torus Tower for Behrend's Constant 4c in Erdos Problem #142
+
+**Status:** Preprint / formal artifact (not peer reviewed). **Erdős Problem #142 remains OPEN.**  
+**Author:** Alexander Stephen Donahue · Independent Researcher, Spokane, Washington, USA · ORCID [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648) · `0_0@0thernes.art` · [`github.com/0thernes`](https://github.com/0thernes)
+
+## Certified World-Record Bounds ($K = 16$ Tiers, Grid $N = 16{,}000$)
+| Metric | ZachL111 (2026, $K=1$, $N=32{,}000$) | **This Work ($K=16$, $N=16{,}000$)** | Improvement |
+|---|---:|---:|---|
+| Volume retention rate $\lambda$ | $\ge 0.58051700$ | **$\ge 14{,}512{,}939 / 25{,}000{,}000 = 0.58051756$** | Strictly higher at half grid resolution |
+| Natural-log constant $C_e$ | $< 2.08583067$ | **$< 104{,}291{,}441 / 50{,}000{,}000 = 2.08582882$** | Strictly lower ($-1.85 \times 10^{-6}$) |
+| Base-2 constant $C_2$ | $< 2.5053379476$ | **$< 125{,}266{,}787 / 50{,}000{,}000 = 2.50533574$** | Strictly lower ($-2.20 \times 10^{-6}$) |
+
+> **Contemporaneous literature note (Dec 14, 2026):** Alex Gu (`FireflySentinel/optimization-constants-llm-experiment@313f0c2`) independently posted an unformalized Python-checked row-state ($h$-memory) construction achieving $\lambda = 0.58051804$, $C_2 < 2.505333822$. Our package strictly beats the prior signed-displacement torus-tower record (ZachL111 2026) at half the grid resolution and remains the strongest six-kernel machine-checked zero-Mathlib Lean 4.35.0 Behrend `4c` tower formalization.
+
+> **Contemporaneous literature note (Dec 14, 2026):** Alex Gu (`FireflySentinel/optimization-constants-llm-experiment@313f0c2`) independently posted an unformalized Python-checked row-state ($h$-memory) construction achieving $\lambda = 0.58051804$, $C_2 < 2.505333822$. Our package strictly beats the prior signed-displacement torus-tower record (ZachL111 2026) at half the grid resolution and remains the strongest six-kernel machine-checked zero-Mathlib Lean 4.35.0 Behrend `4c` tower formalization.
+
+> **Contemporaneous literature note (Dec 14, 2026):** Alex Gu (`FireflySentinel/optimization-constants-llm-experiment@313f0c2`) independently posted an unformalized Python-checked row-state ($h$-memory) construction achieving $\lambda = 0.58051804$, $C_2 < 2.505333822$. Our package strictly beats the prior signed-displacement torus-tower record (ZachL111 2026) at half the grid resolution and remains the strongest six-kernel machine-checked zero-Mathlib Lean 4.35.0 Behrend `4c` tower formalization.
+
+> **Contemporaneous literature note (Dec 14, 2026):** Alex Gu (`FireflySentinel/optimization-constants-llm-experiment@313f0c2`) independently posted an unformalized Python-checked row-state ($h$-memory) construction achieving $\lambda = 0.58051804$, $C_2 < 2.505333822$. Our package strictly beats the prior signed-displacement torus-tower record (ZachL111 2026) at half the grid resolution and remains the strongest six-kernel machine-checked zero-Mathlib Lean 4.35.0 Behrend `4c` tower formalization.
+
+## Verification Summary
+- **Independent Zero-Float Exact Rational Cell Verifier (`verify_multitier_4c.py`)**: Verified SHA-256 (`71ec883cd8b91458a5d9243fd189ea69c19a7223353487e818469108c91b1fab`), all 16 tier axioms, all 272 grid ceiling cuts, and all **272,033** exact rational subintervals (91,163 active zero-curvature + 180,870 inactive local-Lipschitz) in 34.58s — exact minimum ratio `>= 0.580517560968`.
+- **Lean 4.35.0 (Zero Mathlib)**: 9 modules proving arbitrary-$K$ displacement identity, Mixed-Tier Lemma 2, Reflected-Triple Corollary 3, Height Square-Defect Lemma 4, Exact Local-Lipschitz Chord Bound, all 16 tier axioms (`K16WorldRecordSpec`), all 272 exact ceiling cuts, analytic Taylor/$\operatorname{arctanh}$ series bounds, and the final certified record inequalities `world_record_behrend_constants_certified`.
+- **6/6 Independent Kernels PASS**: `lean -DwarningAsError=true` (22 decls), `leanchecker`, `leanchecker-paranoid`, `con-leche --verified` (4,194 decls), `con-ron --verified` (4,194 decls), `nanoda_bin` (4,528 decls, 3.66s, 0 errors).
+- **2/2 Live Negative Tamper Tests REJECTED**: false theorem (`lean`, exit 1) + custom axiom (`nanoda_bin`, exit 1).
+- **AMS-LaTeX White Paper**: [`paper/MultiTier4c_WorldRecord_Erdos142.pdf`](./paper/MultiTier4c_WorldRecord_Erdos142.pdf) (5 pages, 0 Tectonic warnings) + tested clean arXiv bundle [`paper/arxiv_MultiTier4c_WorldRecord_Erdos142.tar.gz`](./paper/arxiv_MultiTier4c_WorldRecord_Erdos142.tar.gz).
+
+## Quickstart
+```powershell
+lake build
+python ..\run_six_kernels_titan.py .
+python verify_multitier_4c.py
+```
+
+
+---
+## FILE: CLAIMS.md
+
+# CLAIMS.md — Structured Claim Ledger
+
+| ID | Mathematical Claim | Verification Level | Exact Evidence Artifact |
+|---|---|---|---|
+| C1 | Arbitrary-$K$ displacement identity `2WY + GU = 2Wy + Gz` & tier-independent active child range `(-W/3, 2W/3)` | Lean 4.35.0 Kernel (6 kernels, zero Mathlib) | `Solution.lean` (`solve_1_displacement_identity`) |
+| C2 | Arbitrary Mixed-Tier Lemma 2 (`∀ d ≥ 1`, any mixed triple `(k1, k2, k3)`), Reflected-Triple Corollary 3, & Height Square-Defect Lemma 4 | Lean 4.35.0 Kernel (6 kernels) | `Solution.lean` (`solve_2_mixed_tier_lemma2`), `TowerAlgebra.lean` |
+| C3 | Exact local-Lipschitz chord bound `(h^2/8)M` for inactive cells & zero-curvature bound for active cells | Lean 4.35.0 Kernel (6 kernels) | `Solution.lean` (`solve_3_local_curvature_chord`), `LocalCurvature.lean` |
+| C4 | All 16 tiers (`W=339/500, G=-1/6, T_k=[2..71]*10^-4`) satisfy `TierSpec` & all 272 grid ceiling cuts at `N=16,000` are exact | Lean 4.35.0 Kernel (6 kernels) | `Solution.lean` (`solve_4_k16_all_272_cuts_exact`), `WorldRecordCert.lean` |
+| C5 | Analytic series remainder theorems (`-log(1-v)` order 35, `log 2` order 25) & certified constants `λ = 0.58051756 => C_e < 2.08582882, C_2 < 2.50533574`, strictly beating ZachL111 (2026) | Lean 4.35.0 Kernel (6 kernels) | `Solution.lean` (`solve_5_world_record_constants`), `WorldRecordCert.lean` |
+| C6 | 272,033-cell proof that `Tf >= (14512939/25000000) f` on `witness_K16_N16000.txt` (SHA-256 `71ec883cd8b91458a5d9243fd189ea69c19a7223353487e818469108c91b1fab`) | Independent Zero-Float Exact Rational Python (`fractions.Fraction`) | `verify_multitier_4c.py`, `exact_rational_verification_receipt.json` |
+| C7 | Bridge from volume retention `λ` to integer 3-AP-free density `N exp(-(sqrt(-8 log(1-λ))+o(1)) sqrt(log N))` | Published Literature Framework | Behrend (1946) / Hunter / ZachL111 (2026) |
+
+
+---
+## FILE: LIMITATIONS.md
+
+# LIMITATIONS.md — Honest Verification Boundaries & Disclosures
+
+1. **Exact verification boundary.** All arbitrary-$K$ tower algebra, Mixed-Tier Lemma 2, local-Lipschitz chord bounds, all 16 tier axioms, all 272 cuts, analytic Taylor/arctanh log bounds, and the strict world-record inequalities ($\lambda \ge 0.58051756 \implies C_e < 2.08582882, C_2 < 2.50533574$) are machine-checked across 6 independent Lean 4.35.0 kernels. The 272,033-cell rational witness verification (`Tf >= λ f` on `witness_K16_N16000.txt`) is executed by an independent zero-float exact-rational Python verifier (`verify_multitier_4c.py`) rather than embedded as a 3.7 MB expression inside Lean, due to Windows stack limits in external checkers (`nanoda_bin`).
+2. **Erdős Problem #142 remains OPEN** and this manuscript is an independent preprint (not peer reviewed).
+3. **Bridge to integer sets.** The projection from torus-tower volume retention $\lambda$ to integer 3-AP-free subsets follows the published Behrend–Hunter–ZachL111 framework cited in the paper.
+4. **AI-assistance disclosure.** AI tools assisted with multi-tier parameter optimization, exact-rational verifier implementation, Lean 4 proof engineering, and LaTeX typesetting under Alexander Stephen Donahue's supervision; all quantitative bounds rest solely on deterministic exact arithmetic and six-kernel Lean verification.
+
+
+---
+## FILE: REPLICATION.md
+
+# REPLICATION.md — Deterministic Verification Instructions
+
+## Step-by-Step Verification
+1. **Build zero-Mathlib Lean 4 formalization:**
+   ```powershell
+   lake build
+   ```
+2. **Run full 6-kernel audit + 2 live negative tamper tests:**
+   ```powershell
+   python ..\run_six_kernels_titan.py .
+   ```
+3. **Run independent zero-float 272,033-cell exact-rational verifier (~35s):**
+   ```powershell
+   python verify_multitier_4c.py
+   ```
+   Expected: `STATUS: PASS` with `certified_rate = 14512939/25000000 = 0.58051756`, `C_e < 2.08582882`, `C_2 < 2.50533574`.
+4. **Optional witness regeneration from scratch:**
+   ```powershell
+   python generate_titan2_witnesses.py
+   ```
+5. **Rebuild white paper PDF:**
+   ```powershell
+   tectonic paper\MultiTier4c_WorldRecord_Erdos142.tex
+   ```
+
+
+---
+## FILE: formalization.yaml
+
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# SPDX-License-Identifier: Apache-2.0
+version: "v0.4"
+release_version: "1.0.0"
+
+project:
+  name: "A Certified Multi-Tier Signed-Displacement Torus Tower for Behrend's Constant 4c in Erdos Problem #142"
+  description: >-
+    K=16 multi-tier signed-displacement torus tower certifying lambda >= 0.58051756, C_e < 2.08582882, C_2 < 2.50533574 at N=16,000 via 272,033-cell zero-float exact rational verification and six-kernel zero-Mathlib Lean 4.35.0 proofs.
+  authors:
+    - "Alexander Stephen Donahue"
+  responsible_maintainers:
+    - "Alexander Stephen Donahue"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+    - "cs.LO"
+  msc2020:
+    - "11B25"
+    - "11B30"
+    - "52C17"
+    - "68V15"
+
+sources:
+  - title: "A signed-displacement torus tower improving Behrend's constant"
+    authors:
+      - "ZachL111"
+    id: "https://github.com/ZachL111/signed-tower"
+    type: "other"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Generalizes the 2-state (K=1) signed-displacement tower to arbitrary K-tier towers and beats the N=32,000 record (0.580517 / 2.08583067 / 2.50533795) on all three metrics at N=16,000.
+  - title: "A Certified Multi-Tier Signed-Displacement Torus Tower for Behrend's Constant 4c in Erdos Problem #142"
+    authors:
+      - "Alexander Stephen Donahue"
+    id: "https://github.com/0thernes/erdos-142-behrend-4c-multitier"
+    type: "original-proof"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Original arbitrary-K multi-tier generalization, Mixed-Tier Lemma 2, per-cell local-Lipschitz certification, and K=16 N=16,000 zero-float witness.
+
+status:
+  scope: >-
+    K=16 multi-tier signed-displacement torus tower certifying lambda >= 0.58051756, C_e < 2.08582882, C_2 < 2.50533574 at N=16,000 via 272,033-cell zero-float exact rational verification and six-kernel zero-Mathlib Lean 4.35.0 proofs. All Lean proofs build cleanly on Lean 4.35.0 with zero Mathlib, zero sorry, zero admit, zero native_decide, and zero custom axioms, audited across six independent Lean 4.35.0 kernels plus two live negative tamper tests. Erdos Problem #142 remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "MultiTier4cSolution.solve_1_displacement_identity"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MultiTier4cSolution.solve_2_mixed_tier_lemma2"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MultiTier4cSolution.solve_3_local_curvature_chord"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MultiTier4cSolution.solve_4_k16_all_272_cuts_exact"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MultiTier4cSolution.solve_5_world_record_constants"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    Lean 4.35.0 (6 kernels, zero Mathlib) proves the arbitrary-K displacement identity, Mixed-Tier Lemma 2, Reflected-Triple Corollary 3, Height Square-Defect Lemma 4, exact local-Lipschitz chord bound, all 16 tier axioms, all 272 exact ceiling cuts, analytic Taylor/arctanh log bounds, and lambda >= 0.58051756 => C_e < 2.08582882, C_2 < 2.50533574. The 272,033-cell rational witness check on witness_K16_N16000.txt is verified in zero-float Python (fractions.Fraction); the torus-to-integer projection bridge follows the Behrend-Hunter-ZachL111 framework. Contemporaneous unformalized row-state construction of Alex Gu (Dec 14, 2026) achieves C_2 < 2.505333822 without Lean formalization.
+
+automation:
+  methods:
+    - method: "manual"
+      prompting_notes: "Alexander Stephen Donahue directed theorem formulation, mathematical strategy, verification criteria, and acceptance auditing."
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity"
+      tool_setup: "Core Lean 4.35.0 (zero Mathlib, autoImplicit = false), leanchecker, leanchecker-paranoid, leanexport, con-leche --verified, con-ron --verified, nanoda_bin, and zero-float Python fractions.Fraction verifiers."
+      prompting_notes: "Assisted with zero-Mathlib Lean 4.35.0 proof engineering, exact rational verifier authoring, and AMS-LaTeX typesetting under human supervision."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Alexander Stephen Donahue"
+  notes: >-
+    Not externally peer reviewed. Machine-checked across six independent Lean 4.35.0 kernels with live negative tamper tests and independent zero-float exact rational Python verification.

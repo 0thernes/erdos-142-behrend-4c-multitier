@@ -1,0 +1,13 @@
+=== 6-INDEPENDENT-KERNEL LEAN 4.35.0 AUDIT RECEIPT: 02_Behrend_4c_MultiTier_WorldRecord_Lean4 ===
+Toolchain: leanprover/lean4:v4.35.0 (ZERO Mathlib, Lean 4 Core only)
+Static Hygiene Scan: PASS (9 .lean files, 0 forbidden tokens)
+Kernel 1 (lean -DwarningAsError=true VerifyAxioms.lean): PASS (22 decls strictly in ['Classical.choice', 'Quot.sound', 'propext'])
+Kernel 2 (leanchecker Challenge/Solution/AdversarialTests): PASS (1.95s / 1.64s / 1.85s)
+Kernel 3 (leanchecker-paranoid Challenge/Solution/AdversarialTests): PASS (1.78s / 1.66s / 2.03s)
+Export (leanexport AdversarialTests -- 13 targets): PASS (22,528,870 bytes in 2.96s)
+Kernel 4 (con-leche --verified): PASS (1.52s) con-leche: accepted 4194 declarations (--verified)
+Kernel 5 (con-ron --verified): PASS (1.17s) con-ron: accepted 4194 declarations (--verified)
+Kernel 6 (nanoda_bin unpermitted_axiom_hard_error=true): PASS (3.66s) Checked 4528 declarations with no typechecker errors, 1 pretty printer errors: [ |     "Unable to print axioms", | ]
+Negative Tamper #1 (false theorem via lean): REJECTED cleanly (exit=1)
+Negative Tamper #2 (custom axiom via nanoda_bin): REJECTED cleanly (exit=1)
+OVERALL RESULT: PASS (ALL INDEPENDENT KERNELS + NEGATIVE TAMPER TESTS VERIFIED)

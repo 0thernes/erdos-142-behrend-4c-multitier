@@ -1,0 +1,207 @@
+{
+  "project": "02_Behrend_4c_MultiTier_WorldRecord_Lean4",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "theorems_count": 13,
+  "theorems": [
+    "MultiTier4cSolution.solve_1_displacement_identity",
+    "MultiTier4cSolution.solve_2_mixed_tier_lemma2",
+    "MultiTier4cSolution.solve_3_local_curvature_chord",
+    "MultiTier4cSolution.solve_4_k16_all_272_cuts_exact",
+    "MultiTier4cSolution.solve_5_world_record_constants",
+    "MultiTier4c.multitier_corollary3_reflected_triple_excluded",
+    "MultiTier4c.multitier_height_square_defect",
+    "MultiTier4c.inactive_cell_certification",
+    "MultiTier4c.K16_world_record_mixed_tier_exclusion",
+    "MultiTier4cAdversarial.nonvac_depth1_point_in_K16_tower",
+    "MultiTier4cAdversarial.nonvac_K16_tier16_active_range",
+    "MultiTier4cAdversarial.adv_oversized_r_violates_sign_ineq",
+    "MultiTier4cAdversarial.adv_overtight_ce_rejected"
+  ],
+  "static_hygiene": {
+    "files_scanned": 9,
+    "findings": 0,
+    "status": "PASS"
+  },
+  "kernel_1_lean": {
+    "exit": 0,
+    "warning_as_error": true,
+    "lake_build_s": 6.86,
+    "verify_axioms_s": 1.16,
+    "declarations_audited": 22,
+    "axioms": {
+      "MultiTier4c.multitier_displacement_identity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "MultiTier4c.multitier_active_branch_range": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "MultiTier4c.multitier_lemma2_mixed_triple_exclusion": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "MultiTier4c.multitier_corollary3_reflected_triple_excluded": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "MultiTier4c.multitier_height_square_defect": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "MultiTier4c.lipPrimitive_chord_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "MultiTier4c.inactive_cell_certification": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "MultiTier4c.active_cell_zero_curvature_certification": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "MultiTier4c.K16_all_272_cuts_exact": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "MultiTier4c.taylorNegLogUpper_bounds_all_partial_sums": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "MultiTier4c.arctanhLog2Lower_le_all_longer_sums": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "MultiTier4c.world_record_behrend_constants_certified": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "MultiTier4c.K16_world_record_mixed_tier_exclusion": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "MultiTier4cSolution.solve_1_displacement_identity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "MultiTier4cSolution.solve_2_mixed_tier_lemma2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "MultiTier4cSolution.solve_3_local_curvature_chord": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "MultiTier4cSolution.solve_4_k16_all_272_cuts_exact": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "MultiTier4cSolution.solve_5_world_record_constants": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "MultiTier4cAdversarial.nonvac_depth1_point_in_K16_tower": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "MultiTier4cAdversarial.nonvac_K16_tier16_active_range": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "MultiTier4cAdversarial.adv_oversized_r_violates_sign_ineq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "MultiTier4cAdversarial.adv_overtight_ce_rejected": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "kernel_2_leanchecker": {
+    "Challenge": {
+      "exit": 0,
+      "time_s": 1.95
+    },
+    "Solution": {
+      "exit": 0,
+      "time_s": 1.64
+    },
+    "AdversarialTests": {
+      "exit": 0,
+      "time_s": 1.85
+    }
+  },
+  "kernel_3_leanchecker_paranoid": {
+    "Challenge": {
+      "exit": 0,
+      "time_s": 1.78
+    },
+    "Solution": {
+      "exit": 0,
+      "time_s": 1.66
+    },
+    "AdversarialTests": {
+      "exit": 0,
+      "time_s": 2.03
+    }
+  },
+  "leanexport": {
+    "exit": 0,
+    "bytes": 22528870,
+    "targets": 13,
+    "time_s": 2.96
+  },
+  "kernel_4_con_leche": {
+    "exit": 0,
+    "time_s": 1.52,
+    "detail": "con-leche: accepted 4194 declarations (--verified)"
+  },
+  "kernel_5_con_ron": {
+    "exit": 0,
+    "time_s": 1.17,
+    "detail": "con-ron: accepted 4194 declarations (--verified)"
+  },
+  "kernel_6_nanoda": {
+    "exit": 0,
+    "time_s": 3.66,
+    "detail": "Checked 4528 declarations with no typechecker errors, 1 pretty printer errors: [ |     \"Unable to print axioms\", | ]"
+  },
+  "negative_tamper_tests": {
+    "false_theorem_lean_rejected": {
+      "exit": 1,
+      "time_s": 0.91,
+      "status": "PASS_REJECTED"
+    },
+    "custom_axiom_nanoda_rejected": {
+      "exit": 1,
+      "time_s": 0.02,
+      "detail": "Error: export file declares unpermitted axiom \"bogus_tamper_axiom\" |  | run with `-h` or `--help` for help",
+      "status": "PASS_REJECTED"
+    }
+  },
+  "overall_status": "ALL_KERNELS_AND_NEGATIVE_TAMPERS_PASSED"
+}

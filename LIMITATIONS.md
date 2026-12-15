@@ -1,0 +1,6 @@
+# LIMITATIONS.md — Honest Verification Boundaries & Disclosures
+
+1. **Exact verification boundary.** All arbitrary-$K$ tower algebra, Mixed-Tier Lemma 2, local-Lipschitz chord bounds, all 16 tier axioms, all 272 cuts, analytic Taylor/arctanh log bounds, and the strict world-record inequalities ($\lambda \ge 0.58051756 \implies C_e < 2.08582882, C_2 < 2.50533574$) are machine-checked across 6 independent Lean 4.35.0 kernels. The 272,033-cell rational witness verification (`Tf >= λ f` on `witness_K16_N16000.txt`) is executed by an independent zero-float exact-rational Python verifier (`verify_multitier_4c.py`) rather than embedded as a 3.7 MB expression inside Lean, due to Windows stack limits in external checkers (`nanoda_bin`).
+2. **Erdős Problem #142 remains OPEN** and this manuscript is an independent preprint (not peer reviewed).
+3. **Bridge to integer sets.** The projection from torus-tower volume retention $\lambda$ to integer 3-AP-free subsets follows the published Behrend–Hunter–ZachL111 framework cited in the paper.
+4. **AI-assistance disclosure.** AI tools assisted with multi-tier parameter optimization, exact-rational verifier implementation, Lean 4 proof engineering, and LaTeX typesetting under Alexander Stephen Donahue's supervision; all quantitative bounds rest solely on deterministic exact arithmetic and six-kernel Lean verification.

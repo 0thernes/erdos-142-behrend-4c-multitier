@@ -1,0 +1,26 @@
+{
+  "witness_file": "witness_K16_N16000.txt",
+  "sha256": "71ec883cd8b91458a5d9243fd189ea69c19a7223353487e818469108c91b1fab",
+  "K": 16,
+  "N": 16000,
+  "total_cells": 272033,
+  "active_certified_cells": 91163,
+  "inactive_certified_cells": 180870,
+  "min_ratio_trillionths": 580517560968,
+  "min_loc": [
+    0,
+    "-3/8",
+    "-5999/16000"
+  ],
+  "certified_rate": "14512939/25000000",
+  "certified_rate_decimal": "0.5805175600",
+  "certified_Ce_strict_upper": "104291441/50000000",
+  "certified_Ce_decimal": "2.0858288200",
+  "certified_C2_strict_upper": "125266787/50000000",
+  "certified_C2_decimal": "2.5053357400",
+  "beats_zach_rate": "0.58051756 > 0.58051700",
+  "beats_zach_Ce": "2.085828820 < 2.085830670",
+  "beats_zach_C2": "2.5053357400 < 2.5053379476",
+  "elapsed_s": 34.58,
+  "status": "PASS"
+}
