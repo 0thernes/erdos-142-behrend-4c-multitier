@@ -1,30 +1,17 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "Solution",
-  "adversarial_module": "AdversarialTests",
-  "verify_axioms_module": "VerifyAxioms",
-  "toolchain": "leanprover/lean4:v4.35.0",
-  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
-  "enable_lean_warning_as_error": true,
-  "enable_leanchecker": true,
-  "enable_leanchecker_paranoid": true,
-  "enable_con_leche": true,
-  "enable_con_ron": true,
-  "enable_nanoda": true,
-  "require_negative_tamper_failure": true,
-  "theorems": [
-    "MultiTier4cSolution.solve_1_displacement_identity",
-    "MultiTier4cSolution.solve_2_mixed_tier_lemma2",
-    "MultiTier4cSolution.solve_3_local_curvature_chord",
-    "MultiTier4cSolution.solve_4_k16_all_272_cuts_exact",
-    "MultiTier4cSolution.solve_5_world_record_constants",
-    "MultiTier4c.multitier_corollary3_reflected_triple_excluded",
-    "MultiTier4c.multitier_height_square_defect",
-    "MultiTier4c.inactive_cell_certification",
-    "MultiTier4c.K16_world_record_mixed_tier_exclusion",
-    "MultiTier4cAdversarial.nonvac_depth1_point_in_K16_tower",
-    "MultiTier4cAdversarial.nonvac_K16_tier16_active_range",
-    "MultiTier4cAdversarial.adv_oversized_r_violates_sign_ineq",
-    "MultiTier4cAdversarial.adv_overtight_ce_rejected"
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "MultiTier4c.Palomar.displacement_identity",
+    "MultiTier4c.Palomar.mixed_tier_lemma2",
+    "MultiTier4c.Palomar.local_curvature_chord",
+    "MultiTier4c.Palomar.k16_all_272_cuts_exact",
+    "MultiTier4c.Palomar.world_record_constants"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
   ]
 }

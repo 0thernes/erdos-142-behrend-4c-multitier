@@ -1,6 +1,6 @@
 name = "MultiTier4c"
 version = "1.0.0"
-defaultTargets = ["MultiTier4c", "Challenge", "Solution", "AdversarialTests", "VerifyAxioms"]
+defaultTargets = ["MultiTier4c", "Challenge", "Solution", "PalomarSolution", "AdversarialTests", "VerifyAxioms"]
 
 [[lean_lib]]
 name = "MultiTier4c"
@@ -10,6 +10,12 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "Solution"
+
+[[lean_lib]]
+name = "PalomarChallenge"
+
+[[lean_lib]]
+name = "PalomarSolution"
 
 [[lean_lib]]
 name = "AdversarialTests"
