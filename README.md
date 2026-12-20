@@ -1,35 +1,43 @@
-# A Certified Multi-Tier Signed-Displacement Torus Tower for Behrend's Constant 4c in Erdos Problem #142
+# A 16-tier torus construction for Behrend's constant 4c
 
-**Status:** Preprint / formal artifact (not peer reviewed). **Erdős Problem #142 remains OPEN.**  
+[Finite Lean statements](Solution.lean) · [Exact verifier](verify_multitier_4c.py) · [Manuscript](paper/MultiTier4c_WorldRecord_Erdos142.pdf) · [LaTeX](paper/MultiTier4c_WorldRecord_Erdos142.tex) · [Replication](REPLICATION.md)
+
+**Erdős #142 remains open.** This preprint has not undergone external peer review. The construction uses 16 tiers and a grid of 16,000 steps. For the supplied witness the exact rational checks give the following bounds.
+
+| Quantity | Certified comparison | Decimal |
+|---|---:|---:|
+| Retention rate | ≥ 14,512,939 / 25,000,000 | ≥ 0.58051756 |
+| Natural-log target | < 104,291,441 / 50,000,000 | < 2.08582882 |
+| Base-two target | < 125,266,787 / 50,000,000 | < 2.50533574 |
+
+## Retention convention and correction
+
+Version 1.0.2 corrects three occurrences of the natural-log formula in the original article. With retained fraction $\lambda$, use $C_e=\sqrt{-8\log\lambda}$. The loss $v=1-\lambda$ belongs in the Taylor series for $-\log(1-v)$. The exact numerical targets are unchanged.
+
+The profile must be strictly positive. The revised paper also spells out the hypotheses of the reflected-triple statement, including the three child memberships. It treats the passage to progression-free integer sets as conditional on an additional transfer argument.
+
+## How to read the result
+
+* **Lean 4.35.0** checks the tower identities, the local chord inequality, the 272 grid cuts and finite rational comparisons used for the two constants. See [the exact comparison statement](MultiTier4c/WorldRecordCert.lean).
+* **Python** checks the numerical witness on 272,033 subintervals. It uses exact fractions for decisions, with 91,163 active and 180,870 inactive certificates. The verifier checks input dimensions, interval geometry, cut-table shape, witness identity, coverage and the recorded minimum at trillionth precision.
+* **Paper arguments** connect these calculations to real functions and asymptotic bounds for sets of integers. No current leaderboard position or optimality follows from these tests. Historical names in the paper, source and receipts refer to the original comparison.
+
+## Reproduce version 1.0.2
+
+Run the following from a fresh checkout with Python 3.12 and Elan. The Lean version is pinned in `lean-toolchain`.
+
+```sh
+python -I -B verify_release.py
+python -I -B test_witness.py
+python -I -B verify_multitier_4c.py
+lake build
+python -I -B verify_release.py --lean
+```
+
+The release check verifies file hashes and checks coverage in a Git checkout. The dependency check requires all 22 named reports and permits only subsets of `propext`, `Classical.choice` and `Quot.sound`. The six independent-kernel checks in [the original receipt](six_kernel_receipt.txt) are historical. Running the commands above does not recreate the external-kernel environment.
+
+The [citation file](CITATION.cff) describes the original edition. Cite version 1.0.2 and its commit for the corrected paper. For the verification software also record the [release](https://github.com/0thernes/erdos-142-behrend-4c-multitier/releases/tag/v1.0.2) and its commit. AI assistants contributed to the research, documentation and verification code.
+
 **Author:** Alexander Stephen Donahue · Independent Researcher, Spokane, Washington, USA · ORCID [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648) · `0_0@0thernes.art` · [`github.com/0thernes`](https://github.com/0thernes)
 
-## Certified Multi-Tier Bounds ($K = 16$ Tiers, Grid $N = 16{,}000$)
-| Metric | ZachL111 (2026, $K=1$, $N=32{,}000$) | **This Work ($K=16$, $N=16{,}000$)** | Improvement vs. ZachL111 |
-|---|---:|---:|---|
-| Volume retention rate $\lambda$ | $\ge 0.58051700$ | **$\ge 14{,}512{,}939 / 25{,}000{,}000 = 0.58051756$** | Strictly higher at half grid resolution |
-| Natural-log constant $C_e$ | $< 2.08583067$ | **$< 104{,}291{,}441 / 50{,}000{,}000 = 2.08582882$** | Strictly lower ($-1.85 \times 10^{-6}$) |
-| Base-2 constant $C_2$ | $< 2.5053379476$ | **$< 125{,}266{,}787 / 50{,}000{,}000 = 2.50533574$** | Strictly lower ($-2.20 \times 10^{-6}$) |
-
-> **Global `4c` leaderboard note (Dec 15, 2026):** Alex Gu (`FireflySentinel/optimization-constants-llm-experiment@313f0c2`, merged into `teorth/optimizationproblems` PR `#840` on 2026-12-15) independently achieved $\lambda = 14{,}512{,}951 / 25{,}000{,}000 = 0.58051804$, $C_2 < 2.505333822^*$ via an unformalized Python-checked row-state ($h$-memory) construction, and therefore holds the overall unverified `4c` constant lead (`-1.92 \times 10^{-6}` ahead of this work). Our package strictly surpasses the prior signed-displacement torus-tower record (`ZachL111` 2026) and the 1-tier signed-displacement ceiling at half the grid resolution, and provides a 6-kernel machine-checked zero-Mathlib Lean 4.35.0 formalization of the multi-tier tower certificate.
-
-## Verification Summary
-- **Independent Zero-Float Exact Rational Cell Verifier (`verify_multitier_4c.py`)**: Verified SHA-256 (`71ec883cd8b91458a5d9243fd189ea69c19a7223353487e818469108c91b1fab`), all 16 tier axioms, all 272 grid ceiling cuts, and all **272,033** exact rational subintervals (91,163 active zero-curvature + 180,870 inactive local-Lipschitz) in 34.58s — exact minimum ratio `>= 0.580517560968`.
-- **Lean 4.35.0 (Zero Mathlib)**: 9 modules proving arbitrary-$K$ displacement identity, Mixed-Tier Lemma 2, Reflected-Triple Corollary 3, Height Square-Defect Lemma 4, Exact Local-Lipschitz Chord Bound, all 16 tier axioms (`K16WorldRecordSpec`), all 272 exact ceiling cuts, analytic Taylor/$\operatorname{arctanh}$ series bounds, and the final certified record inequalities `world_record_behrend_constants_certified`.
-- **6/6 Independent Kernels PASS**: `lean -DwarningAsError=true` (22 decls), `leanchecker`, `leanchecker-paranoid`, `con-leche --verified` (4,194 decls), `con-ron --verified` (4,194 decls), `nanoda_bin` (4,528 decls, 3.66s, 0 errors).
-- **2/2 Live Negative Tamper Tests REJECTED**: false theorem (`lean`, exit 1) + custom axiom (`nanoda_bin`, exit 1).
-- **AMS-LaTeX White Paper**: [`paper/MultiTier4c_WorldRecord_Erdos142.pdf`](./paper/MultiTier4c_WorldRecord_Erdos142.pdf) (5 pages, 0 Tectonic warnings) + tested clean arXiv bundle [`paper/arxiv_MultiTier4c_WorldRecord_Erdos142.tar.gz`](./paper/arxiv_MultiTier4c_WorldRecord_Erdos142.tar.gz).
-
-
-## Persistent Identifiers & Live CI
-- **Zenodo DOI (`v1.0.0`):** [`10.5281/zenodo.25226958`](https://doi.org/10.5281/zenodo.25226958) (Concept DOI: [`10.5281/zenodo.25226957`](https://doi.org/10.5281/zenodo.25226957))
-- **ORCID Synced:** [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648) (auto-synced via DataCite)
-- **GitHub Release (`v1.0.0`):** [`releases/tag/v1.0.0`](https://github.com/0thernes/erdos-142-behrend-4c-multitier/releases/tag/v1.0.0)
-- **Live Ubuntu CI Run:** [`actions/runs/49482674973`](https://github.com/0thernes/erdos-142-behrend-4c-multitier/actions/runs/49482674973) (PASS)
-- **Software Heritage:** Queued (pending anonymous API cooldown; public origin `https://github.com/0thernes/erdos-142-behrend-4c-multitier`)
-
-## Quickstart
-```powershell
-lake build
-python ..\run_six_kernels_titan.py .
-python verify_multitier_4c.py
-```
+Author and licensing details are in [the citation](CITATION.cff), [license](LICENSE) and [notices](THIRD_PARTY_NOTICES.md).

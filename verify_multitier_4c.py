@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Independent zero-float, zero-NumPy exact rational verifier (`fractions.Fraction`)
-for the Multi-Tier Signed-Displacement Torus Tower World Record (K=16, N=16000).
+"""Independent exact rational verifier (`fractions.Fraction`)
+for the Multi-Tier Signed-Displacement Torus Tower (K=16, N=16000).
 
 Author: Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648)
 Affiliation: Independent Researcher, Spokane, Washington
@@ -20,6 +20,7 @@ Verifies:
 
 from fractions import Fraction as Q
 from hashlib import sha256
+import argparse
 import json
 from pathlib import Path
 import time
@@ -30,7 +31,15 @@ def require(cond, msg):
         raise ValueError(msg)
 
 
-def verify():
+def decimal_string(x, places):
+    """Format the terminating constants without rounding through binary floats."""
+    scaled = x * 10**places
+    require(scaled.denominator == 1, "Nonterminating display at requested precision")
+    whole, part = divmod(scaled.numerator, 10**places)
+    return f"{whole}.{part:0{places}d}"
+
+
+def verify(receipt=None):
     t0 = time.perf_counter()
     here = Path(__file__).resolve().parent
     meta = json.loads((here / "witness_K16_N16000_meta.json").read_text(encoding="utf-8"))
@@ -45,6 +54,14 @@ def verify():
     RS = [Q(*pair) for pair in meta["RS"]]
     CUT_IDX = meta["cut_idx"]
     DIGEST = meta["sha256"]
+    require((K, N) == (16, 16000), "Wrong witness dimensions")
+    require((LEFT, RIGHT, W, G) == (Q(-3, 8), Q(5, 8), Q(339, 500), Q(-1, 6)),
+            "Wrong published geometry")
+    require(meta["witness_file"] == "witness_K16_N16000.txt", "Unexpected witness name")
+    require(DIGEST == "71ec883cd8b91458a5d9243fd189ea69c19a7223353487e818469108c91b1fab",
+            "Wrong published witness digest")
+    require(len(CUT_IDX) == K + 1 and all(len(row) == K for row in CUT_IDX),
+            "Expected 17 rows of 16 cuts")
 
     RATE = Q(580_517_56, 100_000_000)       # 0.58051756 (strictly > ZachL111's 0.580517)
     CE_CEIL = Q(208_582_882, 100_000_000)   # 2.08582882 (strictly < ZachL111's 2.08583067)
@@ -170,7 +187,7 @@ def verify():
                 else:
                     r_cell = r_inact
                     inactive_certified_cells += 1
-            require(r_cell >= RATE, f"Rate failed at row {i}, cell [{u}, {v}]: {float(r_cell)}")
+            require(r_cell >= RATE, f"Rate failed at row {i}, cell [{u}, {v}]: {r_cell}")
             if min_ratio is None or r_cell < min_ratio:
                 min_ratio = r_cell
                 min_loc = (i, u, v)
@@ -193,6 +210,9 @@ def verify():
     require(CE_CEIL < ZACH_CE, "Must strictly beat Zach C_e")
     require(C2_CEIL < ZACH_C2, "Must strictly beat Zach C_2")
 
+    require(total_cells == 272033 and active_certified_cells == 91163
+            and inactive_certified_cells == 180870, "Unexpected cell coverage")
+    require(int(min_ratio * 10**12) == 580517560968, "Minimum ratio changed")
     dt = time.perf_counter() - t0
     summary = {
         "witness_file": meta["witness_file"],
@@ -205,23 +225,25 @@ def verify():
         "min_ratio_trillionths": int(min_ratio * 10**12),
         "min_loc": [min_loc[0], str(min_loc[1]), str(min_loc[2])],
         "certified_rate": str(RATE),
-        "certified_rate_decimal": f"{float(RATE):.10f}",
+        "certified_rate_decimal": f"{decimal_string(RATE, 10)}",
         "certified_Ce_strict_upper": str(CE_CEIL),
-        "certified_Ce_decimal": f"{float(CE_CEIL):.10f}",
+        "certified_Ce_decimal": f"{decimal_string(CE_CEIL, 10)}",
         "certified_C2_strict_upper": str(C2_CEIL),
-        "certified_C2_decimal": f"{float(C2_CEIL):.10f}",
-        "beats_zach_rate": f"{float(RATE):.8f} > {float(ZACH_RATE):.8f}",
-        "beats_zach_Ce": f"{float(CE_CEIL):.9f} < {float(ZACH_CE):.9f}",
-        "beats_zach_C2": f"{float(C2_CEIL):.10f} < {float(ZACH_C2):.10f}",
+        "certified_C2_decimal": f"{decimal_string(C2_CEIL, 10)}",
+        "beats_zach_rate": f"{decimal_string(RATE, 8)} > {decimal_string(ZACH_RATE, 8)}",
+        "beats_zach_Ce": f"{decimal_string(CE_CEIL, 9)} < {decimal_string(ZACH_CE, 9)}",
+        "beats_zach_C2": f"{decimal_string(C2_CEIL, 10)} < {decimal_string(ZACH_C2, 10)}",
         "elapsed_s": round(dt, 2),
         "status": "PASS",
     }
-    (here / "exact_rational_verification_receipt.json").write_text(
-        json.dumps(summary, indent=2) + "\n", encoding="utf-8"
-    )
+    if receipt is not None:
+        with receipt.open("x", encoding="utf-8") as dest:
+            dest.write(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
     print("PASS")
 
 
 if __name__ == "__main__":
-    verify()
+    parser = argparse.ArgumentParser(description="Verify the published K16 witness.")
+    parser.add_argument("--receipt", type=Path, help="write to a new path, without overwriting a receipt")
+    verify(parser.parse_args().receipt)
